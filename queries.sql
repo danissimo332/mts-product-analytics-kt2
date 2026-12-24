@@ -82,3 +82,7 @@ SELECT
     ca.month_number,
     ca.active_clients,
     ROUND(100.0 * ca.active_clients / NULLIF(cs.cohort_size, 0), 2) AS retention_rate_pct
+FROM cohort_activity ca
+INNER JOIN cohort_sizes cs ON ca.cohort_month = cs.cohort_month
+WHERE ca.month_number BETWEEN 0 AND 12
+ORDER BY ca.cohort_month, ca.month_number;
